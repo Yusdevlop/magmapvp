@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MagmaPvp – Minecraft Sunucusu</title>
+<style>
+:root{--bg:#1a0f0b;--panel:#2a1912;--line:#4a2a1c;--fg:#f6e9dc;--mut:#c4a48e;--hot:#ff6a1a;--gold:#ffb52e;--ok:#5ad17a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff4ea;--panel:#ffffff;--line:#efc9ad;--fg:#2b1508;--mut:#7a5238;color-scheme:light}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;line-height:1.55}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:1000px;margin:auto;display:flex;gap:6px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+nav b{font-size:20px;margin-right:auto;color:var(--hot)}
+nav button{background:none;border:0;color:var(--fg);font:inherit;padding:8px 12px;border-radius:6px;cursor:pointer}
+nav button:hover,nav button.on{background:var(--panel);color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+section{display:none}section.on{display:block}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:20px 0 12px}
+h2{margin:0 0 14px}
+.lead{color:var(--mut);max-width:60ch}
+.ip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0;background:var(--panel);border:2px solid var(--hot);border-radius:10px;padding:14px 16px}
+.ip code{font-size:22px;font-weight:700;color:var(--gold);word-break:break-all}
+.ip small{color:var(--mut);width:100%}
+.btn{background:var(--hot);color:#1a0900;border:0;font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px}
+.price{font-size:28px;font-weight:800;color:var(--gold)}
+.mut{color:var(--mut)}
+label{display:block;margin:12px 0 4px;font-weight:700}
+input,select,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.box{max-width:520px}
+.bal{font-size:20px;margin-bottom:10px}.bal b{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#06210f;font-weight:700;padding:10px 18px;border-radius:8px;display:none;z-index:9;max-width:90%}
+#toast.err{background:#ff5a4d;color:#fff}
+.tk{border-top:1px solid var(--line);padding:10px 0}
+</style>
+</head>
+<body>
+<header><nav>
+<b>MagmaPvp</b>
+<button data-p="ana" class="on">Ana Sayfa</button>
+<button data-p="magaza">Mağaza</button>
+<button data-p="kredi">Kredi Al</button>
+<button data-p="gonder">Kredi Gönder</button>
+<button data-p="destek">Destek</button>
+</nav></header>
+<main>
+
+<section id="ana" class="on">
+<h1>MagmaPvp'ye hoş geldin</h1>
+<p class="lead">Minecraft 1.21.11 ve üzeri sürümlerle girebileceğin PvP sunucusu. IP'yi kopyala, oyunda Sunucu Ekle'ye yapıştır ve savaşa katıl.</p>
+<div class="ip"><div><div class="mut">Sunucu IP</div><code id="ipText">magmapvp.mcsh.gg</code></div>
+<button class="btn" id="copyIp">IP'yi Kopyala</button>
+<small>Sürüm: 1.21.11+</small></div>
+<div class="grid">
+<div class="card"><h3>Kredi Al</h3><p class="mut">100 TL'den başlayan paketler.</p><button class="btn" data-go="kredi">Kredi Al</button></div>
+<div class="card"><h3>Kredi Gönder</h3><p class="mut">Arkadaşına oyuncu adıyla kredi yolla.</p><button class="btn" data-go="gonder">Kredi Gönder</button></div>
+<div class="card"><h3>Destek</h3><p class="mut">Sorunun için talep aç.</p><button class="btn" data-go="destek">Talep Aç</button></div>
+</div>
+</section>
+
+<section id="magaza">
+<h2>Mağaza</h2>
+<p class="lead">Mağaza yakında açılacak. Şimdilik kredi satın alabilirsin.</p>
+</section>
+
+<section id="kredi">
+<h2>Kredi Al</h2>
+<div class="bal">Bakiyen: <b id="bal">0</b> kredi</div>
+<label for="nick1">Minecraft kullanıcı adı</label>
+<input id="nick1" class="box" placeholder="Steve" maxlength="16">
+<div class="grid" style="margin-top:16px" id="pk"></div>
+</section>
+
+<section id="gonder">
+<h2>Kredi Gönder</h2>
+<div class="box">
+<div class="bal">Bakiyen: <b class="balv">0</b> kredi</div>
+<label for="to">Alıcı oyuncu adı</label><input id="to" maxlength="16" placeholder="Alex">
+<label for="amt">Kredi miktarı</label><input id="amt" type="number" min="1" placeholder="50">
+<p><button class="btn" id="sendBtn">Gönder</button></p>
+</div>
+</section>
+
+<section id="destek">
+<h2>Destek Talebi</h2>
+<div class="box">
+<label for="sn">Kullanıcı adı</label><input id="sn" maxlength="16">
+<label for="sc">Konu</label>
+<select id="sc"><option>Kredi sorunu</option><option>Oyun içi sorun</option><option>Ban itirazı</option><option>Diğer</option></select>
+<label for="sm">Mesajın</label><textarea id="sm" rows="5"></textarea>
+<p><button class="btn" id="tkBtn">Talep Aç</button></p>
+</div>
+<div id="tks" class="box"></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+var balance=0,tickets=[];
+var packs=[[100,100],[200,220],[260,300],[500,600]];
+function $(i){return document.getElementById(i)}
+function toast(t,e){var x=$('toast');x.textContent=t;x.className=e?'err':'';x.style.display='block';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},2600)}
+function show(p){document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===p)});
+document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+function upd(){$('bal').textContent=balance;document.querySelectorAll('.balv').forEach(function(e){e.textContent=balance})}
+$('copyIp').onclick=function(){var t=$('ipText').textContent;
+try{navigator.clipboard.writeText(t).then(function(){toast('IP kopyalandı: '+t)},function(){toast('IP: '+t)})}catch(e){toast('IP: '+t)}};
+$('pk').innerHTML=packs.map(function(p,i){return '<div class="card"><h3>'+p[1]+' Kredi</h3><div class="price">'+p[0]+' TL</div><p class="mut">'+(p[1]>p[0]?(p[1]-p[0])+' bonus kredi':'Standart paket')+'</p><button class="btn" data-i="'+i+'">Satın Al</button></div>'}).join('');
+$('pk').onclick=function(e){var i=e.target.dataset.i;if(i===undefined)return;
+if(!$('nick1').value.trim()){toast('Önce kullanıcı adını yaz.',1);return}
+/* GERÇEK ÖDEME: burada ödeme sağlayıcısına yönlendirin */
+balance+=packs[i][1];upd();toast(packs[i][0]+' TL paket eklendi (demo).')};
+$('sendBtn').onclick=function(){var a=parseInt($('amt').value,10),t=$('to').value.trim();
+if(!t){toast('Alıcı adını yaz.',1);return}
+if(!a||a<1){toast('Geçerli bir miktar gir.',1);return}
+if(a>balance){toast('Yetersiz kredi.',1);return}
+balance-=a;upd();$('amt').value='';toast(t+' oyuncusuna '+a+' kredi gönderildi.')};
+$('tkBtn').onclick=function(){var n=$('sn').value.trim(),m=$('sm').value.trim();
+if(!n||!m){toast('Kullanıcı adı ve mesaj gerekli.',1);return}
+tickets.unshift({n:n,c:$('sc').value,m:m});$('sm').value='';
+$('tks').innerHTML=tickets.map(function(t,i){var d=document.createElement('div');d.textContent=t.c+' – '+t.n+': '+t.m;return '<div class="tk"><b>#'+(tickets.length-i)+'</b> '+d.innerHTML+'</div>'}).join('');
+toast('Destek talebin açıldı.')};
+upd();
+</script>
+</body>
+</html>
